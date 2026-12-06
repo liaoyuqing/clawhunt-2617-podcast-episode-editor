@@ -1,0 +1,84 @@
+# 2617 取证日志：每条验收都附真实命令与真实输出（含 EXIT 码）
+# 采集时间：2026-12-06 21:21 起，均在仓库根目录执行
+
+## 环境
+$ node -v            -> v26.13.1
+$ npm -v             -> 11.20.0
+$ npx tsc -v         -> Version 5.6.3
+$ npx playwright --version -> Version 1.65.1
+
+## 类型检查
+$ npx tsc --noEmit
+EXIT=0
+(无输出)
+
+## 单元测试（AC1 的 4 条章节校验 + 界面侧断言）
+$ npx vitest run
+EXIT=0
+
+```
+ RUN  v2.1.4 (仓库根目录)
+
+ ✓ tests/chapterValidation.test.ts  (21 tests) 15ms
+ ✓ tests/shared.test.ts  (14 tests) 11ms
+ ✓ tests/episodeEdit.test.tsx  (13 tests) 4475ms
+   ✓ AC2 · published 状态下标题只读 > 标题输入框 readOnly 为 true，同页的节目介绍仍可编辑 437ms
+   ✓ AC3 · 有未保存修改时切换路由弹出确认框 > 改动后点侧栏「节目列表」会弹确认框，路由仍停在编辑页 312ms
+   ✓ AC3 · 有未保存修改时切换路由弹出确认框 > 点「取消」留在原页，刚才的输入还在 413ms
+   ✓ AC3 · 有未保存修改时切换路由弹出确认框 > 点「放弃离开」直接跳转，不产生任何写请求 477ms
+   ✓ AC3 · 有未保存修改时切换路由弹出确认框 > 点「保存并离开」先 PATCH /basic 再跳转，落库内容就是刚才的输入 409ms
+   ✓ 章节标签的即时提示（AC1 的界面侧） > 把首章改成 00:30 后，「首章非 0」当场计数为 1 443ms
+   ✓ 章节标签的即时提示（AC1 的界面侧） > 时间重复与超出时长可以同时命中 664ms
+   ✓ 章节标签的即时提示（AC1 的界面侧） > 时间倒序：末章改成 00:10 后 NOT_ASCENDING 计数为 1 390ms
+   ✓ 嘉宾标签：未关联授权书的行标红 > 未关联的行 data-status=missing-auth，关联后消失 479ms
+
+ Test Files  3 passed (3)
+      Tests  48 passed (48)
+```
+
+## 生产构建
+$ npx vite build
+EXIT=0
+
+```
+✓ 3917 modules transformed.
+dist/index.html                   0.40 kB │ gzip:   0.32 kB
+dist/assets/index-DK0zwMnd.css  215.68 kB │ gzip:  23.98 kB
+dist/assets/index-DTuPolca.js   773.47 kB │ gzip: 236.29 kB
+✓ built in 32.91s
+```
+
+## 端到端（AC2 截图 + AC3 录屏 + AC1 界面留档）
+$ npx playwright test
+EXIT=0
+
+```
+Running 4 tests using 1 worker
+  ok 1 [chromium] › tests/e2e/screenshots.spec.ts:21:3 › AC2 published 只读 › 标题输入框只读，四个标签各自留档截图 (3.9s)
+  ok 2 [chromium] › tests/e2e/screenshots.spec.ts:48:3 › AC2 published 只读 › published 下节目介绍仍可编辑（白名单对照） (2.1s)
+  ok 3 [chromium] › tests/e2e/screenshots.spec.ts:58:1 › AC1 界面侧留档：四类章节错误同时点亮 (2.9s)
+  ok 4 [chromium] › tests/e2e/unsavedGuard.spec.ts:20:1 › 有未保存修改时切换路由弹确认框：取消留在原页，确认才离开 (5.8s)
+  4 passed (20.9s)
+```
+
+## 录屏文件体检（AC3 要求 mp4 且小于 20MB）
+$ ffprobe -v error -show_entries format=duration,size,format_name -show_entries stream=codec_name,width,height docs/recording/ac3-unsaved-guard.mp4
+EXIT=0
+
+```
+codec_name=h264
+width=800
+height=450
+format_name=mov,mp4,m4a,3gp,3g2,mj2
+duration=5.360000
+size=82378
+```
+
+## 留档产物
+docs/screenshots/ac1-chapters-live-errors.png = 59595
+docs/screenshots/ac2-published-basic-readonly.png = 79397
+docs/screenshots/ac2-published-audio.png = 33912
+docs/screenshots/ac2-published-chapters.png = 51045
+docs/screenshots/ac2-published-guests.png = 57757
+docs/recording/ac3-unsaved-guard.mp4 = 82378
+docs/recording/ac3-unsaved-guard.webm = 431601

@@ -1,0 +1,41 @@
+{
+  "name": "clawhunt-2617-podcast-episode-editor",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Podcast episode editor (/podcast/episodes/:id/edit) - React 18 + TypeScript + TDesign, four tabs, mock API",
+  "scripts": {
+    "dev": "vite --port 5274",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 5274 --strictPort",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test",
+    "shots": "playwright test tests/e2e/screenshots.spec.ts",
+    "recording:mp4": "node scripts/encode-recording.mjs"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.26.2",
+    "tdesign-react": "1.19.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@testing-library/jest-dom": "6.6.3",
+    "@testing-library/react": "16.0.1",
+    "@testing-library/user-event": "14.5.2",
+    "@types/node": "22.10.2",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "4.3.3",
+    "jsdom": "25.0.1",
+    "typescript": "5.6.3",
+    "vite": "5.4.11",
+    "vitest": "2.1.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

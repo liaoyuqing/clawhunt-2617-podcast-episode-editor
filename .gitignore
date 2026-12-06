@@ -1,0 +1,11 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+*.local
+.DS_Store
+coverage/
+
+# 本机 ffmpeg 路径等临时覆盖，不随仓库分发
+.env
+.env.*
